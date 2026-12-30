@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Patrick Hand',cursive;color:#66564E;min-height:100vh;overflow-x:hidden;
+ background:repeating-linear-gradient(45deg,#ffffff0a 0 22px,transparent 22px 44px),repeating-linear-gradient(-45deg,#ffffff0a 0 22px,transparent 22px 44px),#66564E}
+h2,.script{font-family:'Dancing Script',cursive;font-weight:600}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid #9DDCB6}
+.page{display:none;min-height:100vh;padding:70px 16px;flex-direction:column;align-items:center;justify-content:center;gap:28px;animation:in .6s}
+.page.on{display:flex}
+@keyframes in{from{opacity:0}}
+.lace{position:fixed;top:0;left:0;right:0;height:34px;z-index:5;pointer-events:none;
+ background:radial-gradient(circle,#66564E 3px,transparent 4px) 0 2px/16px 16px,radial-gradient(circle at 50% 0,#9DDCB6 14px,transparent 15px) 0 16px/28px 18px repeat-x,linear-gradient(#9DDCB6 18px,transparent 18px)}
+
+/* amplop layar penuh */
+#start{background:#66564E;overflow:hidden;padding:0}
+.env{position:fixed;inset:0;cursor:pointer;background:#4a3d37;overflow:hidden}
+.env>div{position:absolute;inset:0}
+.front{background:linear-gradient(32deg,#47547a 49.8%,#0003 50%,#414d6b 51%);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:3;transition:opacity .8s}
+.flap{background:linear-gradient(#56648a,#414d6b);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform 1s .35s,opacity .8s;z-index:4}
+.env>.seal{inset:auto;left:calc(50% - 36px);top:calc(57% - 36px);width:72px;height:72px;border-radius:50%;background:radial-gradient(circle,#d3f3e2 45%,#9DDCB6);box-shadow:0 4px 10px #0007;display:grid;place-items:center;font-size:30px;z-index:5;transition:transform .35s,opacity .5s}
+.env>.card{inset:auto;left:50%;top:52%;width:min(80vw,560px);aspect-ratio:8/5;translate:-50% -50%;background:#f1fbf5;color:#4a3d37;z-index:2;text-align:center;padding:14px;box-shadow:0 10px 30px #0006;transition:scale .8s,rotate .8s,top .8s,translate .8s}
+.card h2{font-size:clamp(24px,6vw,44px);min-height:1.4em}
+.card img{height:58%;max-width:80%;object-fit:contain}
+.s1 .seal{transform:translateY(34px)}
+.s1 .flap{transform:rotateX(180deg)}
+.s2 .seal,.s2 .flap{opacity:0}
+.s2 .front{opacity:.35}
+.s2>.card{z-index:6;rotate:-4deg;animation:muncul .8s,goyang 3s .8s ease-in-out infinite alternate}
+.s3>.card{top:-40%}
+@keyframes muncul{from{scale:.7;opacity:.2}60%{scale:1.05}}
+@keyframes goyang{to{rotate:3deg;transform:translateY(-10px)}}
+
+/* menu */
+.hearts{display:flex;gap:4vw;flex-wrap:wrap;justify-content:center}
+.heart{width:clamp(96px,26vw,210px);aspect-ratio:1;transition:transform .2s}
+.heart svg{width:100%;height:100%}
+.heart:hover{transform:scale(1.07)}
+
+/* galeri */
+.row{display:flex;gap:40px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.booth{width:170px;text-align:center}
+.slot{height:24px;border-radius:12px;background:#c9ccd3;box-shadow:inset 0 -8px #555b6b;position:relative;z-index:2}
+.clip{overflow:hidden;width:140px;margin:-8px auto 0}
+.strip{background:#111;padding:8px;display:grid;gap:6px}
+.on .strip{animation:print 3s ease-out backwards}
+@keyframes print{from{transform:translateY(-100%)}}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.polas{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(320px,90vw)}
+.polas img{width:100%;aspect-ratio:3/4;object-fit:cover;border:8px solid #f1fbf5;border-bottom-width:28px;transform:rotate(-6deg);transition:transform .2s}
+.polas img:nth-child(even){transform:rotate(7deg)}
+.polas img:hover{transform:scale(1.1);z-index:2}
+h2{font-size:30px;text-align:center}
+
+/* lagu & kue */
+.disc{width:220px;aspect-ratio:1;animation:spin 8s linear infinite paused}
+.playing .disc{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.player{width:min(300px,90vw);text-align:center;background:#4a3d37;border:3px solid #9DDCB6;border-radius:16px;padding:14px}
+.player img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+.player button{font-size:20px;border:2px solid #9DDCB6;border-radius:30px;padding:6px 26px;margin-top:8px}
+.cake{width:220px;text-align:center}
+.candles{display:flex;justify-content:center;gap:22px;height:62px;align-items:flex-end}
+.candles i{width:8px;height:40px;background:repeating-linear-gradient(#fff 0 6px,#9DDCB6 6px 12px);position:relative}
+.candles i::after{content:'';position:absolute;top:-18px;left:-2px;width:12px;height:18px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#ffc34d;box-shadow:0 0 14px #ffc34d}
+.blown i::after{display:none}
+.tier{height:66px;background:radial-gradient(circle at 50% 0,#fff 11px,transparent 12px) 0 0/22px 24px repeat-x,#f1fbf5;border-radius:10px;margin:0 auto}
+.tier.top{width:75%}
+
+/* surat */
+.mini{font-size:110px;line-height:1.1;text-align:center}
+.mini small{display:block;font-size:22px}
+.letter{display:none;grid-template-columns:1fr 1fr;width:min(900px,100%)}
+.letter article{background:#f1fbf5;color:#4a3d37;padding:26px;height:65vh;overflow:auto;white-space:pre-line;font-size:19px;line-height:1.5}
+.letter figure{padding:24px;text-align:center;background:#55473f}
+.letter figure img{width:100%;height:52vh;object-fit:cover;border:2px solid #9DDCB6;margin-bottom:12px}
+.letter.on{display:grid}
+@media(max-width:640px){.letter{grid-template-columns:1fr}}
+
+#home{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;background:#f1fbf5;color:#66564E;font-size:24px;display:none;z-index:6}
+.page{transition:opacity .4s}
+.page.out{opacity:0}
+@keyframes pop{from{opacity:0;scale:.6}70%{scale:1.06}}
+@keyframes naik{from{opacity:0;translate:0 30px}}
+@keyframes kiri{from{translate:-100% 0}}
+@keyframes api{to{scale:.8 1.15;rotate:4deg}}
+@keyframes denyut{50%{scale:1.04}}
+.on .lace{animation:naik .8s reverse both paused}
+.on .heart{animation:pop .7s both}
+.on .heart:nth-child(2){animation-delay:.25s}
+.on .heart:nth-child(3){animation-delay:.5s}
+.on .heart image{animation:pop .8s 1.2s both;transform-origin:center}
+.on>p{animation:naik .8s 1.8s both}
+.on h2{animation:naik .8s .5s both}
+.on .polas img{animation:pop .7s both}
+.on .polas img:nth-child(1){animation-delay:.9s}
+.on .polas img:nth-child(2){animation-delay:1.3s}
+.on .polas img:nth-child(3){animation-delay:1.7s}
+.on .polas img:nth-child(4){animation-delay:2.1s}
+.on .disc{animation:kiri 1s both,spin 9s linear infinite}
+.playing .disc{animation-duration:1s,4s}
+.on .player{animation:pop .8s .9s both}
+.on div.cake{animation:pop .8s 1.3s both}
+.candles i::after{animation:api .25s infinite alternate}
+#playing{min-height:1.4em;animation:denyut 1.2s infinite}
+@media(min-width:900px){#lagu .disc{position:fixed;left:-120px;top:calc(50% - 150px);width:300px}#lagu .row{padding-left:150px}}
+#home.tampil{animation:pop .6s 2.5s both}
+
+/* amplop surat */
+.mini{position:relative;width:260px;height:300px}
+.mini span{position:absolute;left:0;bottom:40px;width:260px;height:150px}
+.mini .belakang{background:#6fb893;clip-path:polygon(0 40%,50% 0,100% 40%,100% 100%,0 100%);height:240px}
+.mini .kertas{left:20px;width:220px;height:170px;background:#f1fbf5;color:#4a3d37;padding:12px;font-size:15px;bottom:55px;animation:keluar 1.2s .9s both}
+.mini .depan{background:#9DDCB6;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.mini small{position:absolute;bottom:0;left:0;right:0;font-size:22px;animation:denyut 1.2s infinite}
+.on .mini{animation:pop .8s both}
+@keyframes keluar{from{translate:0 60px}to{translate:0 -40px}}
+.letter.on article{animation:kiri .9s both}
+.letter.on figure{animation:pop 1s .6s both}
+#cap{visibility:hidden;border:2px solid #9DDCB6;border-radius:30px;padding:4px 10px}
+#cap.tampil{visibility:visible;animation:pop .7s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.env>svg{position:absolute;inset:0;width:100%;height:100%}
+.env>.front,.env>.flap{background:none;clip-path:none}
+.env>.flap{will-change:transform,opacity}
+.s1 .flap{transform:perspective(1200px) rotateX(180deg)}
+.env>.seal{top:calc(56% - 36px)}
+.env>.card{width:min(80vw,560px,120vh);transition:transform .7s ease-in,opacity .7s}
+.s2>.card{animation:muncul .8s,goyang 3s .8s ease-in-out infinite alternate;will-change:transform}
+.s3>.card{top:52%;animation:none;transform:translateY(-120vh)}
+.card img{height:56%}
+.page{min-height:100vh;min-height:100dvh;padding:44px 16px 20px}
+.disc{will-change:transform}
+.booth{width:auto}
+.slot{width:min(170px,32vh + 34px);margin:0 auto}
+.clip{width:min(140px,26vh + 16px)}
+.strip img{height:min(98px,17vh);aspect-ratio:auto}
+.polas{width:min(320px,90vw,62vh)}
+.polas img{border-width:6px;border-bottom-width:20px}
+@media(max-height:520px){h2{font-size:24px}.cake{zoom:.85}.player{width:250px}.player img{aspect-ratio:16/8}.mini{zoom:.85}}
+
+/* ====== responsif: semua ukuran diikat ke lebar & tinggi layar ====== */
+.page{gap:min(28px,3vh);padding:44px 12px max(16px,env(safe-area-inset-bottom))}
+h2{font-size:clamp(18px,min(6vw,5.5vh),40px)}
+.page>p{font-size:clamp(14px,3vmin,24px)}
+.hearts{flex-wrap:nowrap;gap:3vw;width:100%}
+.heart{width:min(29vw,48vh,300px);flex:none;padding:0}
+.row{gap:min(32px,3vh) 4vw;align-items:center;width:100%}
+.slot{width:min(180px,32vh + 34px,44vw)}
+.clip{width:min(150px,26vh + 16px,37vw)}
+.strip img{height:min(130px,16vh)}
+.polas{width:min(440px,90vw,66vh);margin:0 auto}
+.player{width:min(360px,86vw)}
+.player img{aspect-ratio:auto;height:min(200px,24vh)}
+#playing{min-height:1.2em}
+.letter{width:min(1000px,100%)}
+.letter article{height:70vh;height:70dvh;font-size:clamp(15px,2.6vmin,22px)}
+.letter figure img{height:56vh;height:56dvh}
+#home{bottom:max(12px,env(safe-area-inset-bottom));right:12px;width:42px;height:42px}
+@media(orientation:portrait){
+ .strip{grid-template-columns:1fr 1fr}
+ .slot{width:min(260px,70vw)} .clip{width:min(230px,62vw)}
+ .strip img{height:min(100px,12vh)}
+ .polas{width:min(440px,84vw,46vh)}
+ #lagu .disc{position:static;width:min(40vw,20vh,260px)}
+ #lagu .row{flex-direction:column;gap:2vh;padding:0}
+ .player img{height:min(220px,16vh)}
+ div.cake{zoom:min(1,.8)}
+ .letter{grid-template-columns:1fr}
+ .letter article{height:48vh;height:48dvh}
+ .letter figure{padding:12px} .letter figure img{height:28vh;height:28dvh}
+}
+@media(orientation:landscape){
+ #lagu .row{flex-wrap:nowrap;gap:3vw}
+ #lagu .disc{width:min(300px,62vh,28vw);flex:none}
+ .player{width:min(380px,38vw);flex:none;padding:10px}
+ #lagu .row>div.cake{width:min(220px,28vw)}
+ div.cake div.cake{width:100%}
+ .letter{grid-template-columns:1fr 1fr}
+}
+@media(orientation:landscape) and (min-width:900px){
+ #lagu .disc{position:fixed;left:-100px;top:calc(50% - 150px);width:min(300px,62vh)}
+ #lagu .row{padding-left:180px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .page{gap:8px;padding:38px 10px 8px}
+ .row{gap:3vw}
+ .player img{height:28vh} .player button{font-size:16px;padding:2px 20px;margin-top:4px}
+ div.cake{zoom:.8} div.cake div.cake{zoom:1}
+ .mini{zoom:.75}
+ .letter figure{padding:10px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .polas{width:min(440px,56vw,56vh)} .strip img{height:15vh}
+}
+@media(orientation:portrait) and (max-height:700px){
+ .page{gap:8px;padding:38px 10px 8px}
+ .strip img{height:10vh} .polas{width:38vh}
+ #lagu .disc{width:14vh} .player{padding:8px} .player img{height:11vh}
+ .player button{padding:2px 20px;margin-top:2px;font-size:16px}
+ #lagu div.cake{zoom:.7} #lagu div.cake div.cake{zoom:1}
+}
+@media(orientation:portrait) and (min-width:600px) and (min-height:900px){
+ #galeri .row{flex-direction:column}
+ .polas{width:min(440px,38vh)}
+ #lagu div.cake{zoom:1} .player img{height:14vh}
+ .player{width:440px}
+}
+
+/* ====== gaya lukisan tangan, mint & choco ====== */
+body{background:linear-gradient(#9DDCB6,#c9eeda 55%,#FFF6E3);color:#4A3D37}
+/* mau pakai lukisan sendiri? taruh img/bg.jpg */
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(img/bg.jpg) center/cover,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%20800%22%20preserveAspectRatio%3D%22xMidYMax%20slice%22%3E%3Cpath%20fill%3D%22%2386cba4%22%20d%3D%22M0%20560C180%20440%20360%20470%20540%20560S900%20470%201100%20500S1340%20440%201440%20480V800H0Z%22/%3E%3Cpath%20fill%3D%22%236FBF94%22%20d%3D%22M0%20650C220%20560%20420%20620%20640%20660S1060%20560%201440%20640V800H0Z%22/%3E%3Cpath%20fill%3D%22%235a9f7c%22%20d%3D%22M0%20735C300%20670%20520%20760%20800%20735S1200%20690%201440%20730V800H0Z%22/%3E%3Cg%20fill%3D%22%2366564E%22%3E%3Cpath%20d%3D%22M1240%20640h16v-70h-16Z%22/%3E%3Ccircle%20cx%3D%221248%22%20cy%3D%22545%22%20r%3D%2248%22/%3E%3Ccircle%20cx%3D%221212%22%20cy%3D%22575%22%20r%3D%2230%22/%3E%3Ccircle%20cx%3D%221288%22%20cy%3D%22572%22%20r%3D%2234%22/%3E%3C/g%3E%3Cpath%20d%3D%22M0%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M58%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M116%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M174%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M232%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M290%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M348%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M406%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M464%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M522%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M580%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M638%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M696%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M754%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M812%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M870%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M928%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M986%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M1044%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M1102%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M1160%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M1218%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M1276%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M1334%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cpath%20d%3D%22M1392%20800q4-30%2010-44q0%2024%206%2034q4-22%2016-34q-6%2024-4%2044Z%22%20fill%3D%22%2366564E%22/%3E%3Cg%20transform%3D%22translate%2890%20760%29%22%3E%3Ccircle%20r%3D%225%22%20fill%3D%22%23FFF6E3%22/%3E%3Ccircle%20r%3D%222%22%20fill%3D%22%2366564E%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28170%20735%29%22%3E%3Ccircle%20r%3D%225%22%20fill%3D%22%23FFF6E3%22/%3E%3Ccircle%20r%3D%222%22%20fill%3D%22%2366564E%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28260%20775%29%22%3E%3Ccircle%20r%3D%225%22%20fill%3D%22%23FFF6E3%22/%3E%3Ccircle%20r%3D%222%22%20fill%3D%22%2366564E%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28520%20768%29%22%3E%3Ccircle%20r%3D%225%22%20fill%3D%22%23FFF6E3%22/%3E%3Ccircle%20r%3D%222%22%20fill%3D%22%2366564E%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28940%20752%29%22%3E%3Ccircle%20r%3D%225%22%20fill%3D%22%23FFF6E3%22/%3E%3Ccircle%20r%3D%222%22%20fill%3D%22%2366564E%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%281030%20778%29%22%3E%3Ccircle%20r%3D%225%22%20fill%3D%22%23FFF6E3%22/%3E%3Ccircle%20r%3D%222%22%20fill%3D%22%2366564E%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%281280%20735%29%22%3E%3Ccircle%20r%3D%225%22%20fill%3D%22%23FFF6E3%22/%3E%3Ccircle%20r%3D%222%22%20fill%3D%22%2366564E%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%281360%20765%29%22%3E%3Ccircle%20r%3D%225%22%20fill%3D%22%23FFF6E3%22/%3E%3Ccircle%20r%3D%222%22%20fill%3D%22%2366564E%22/%3E%3C/g%3E%3C/svg%3E") bottom center/cover no-repeat}
+body::after{content:'';position:fixed;top:30px;left:0;width:200%;height:30vh;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%20260%22%3E%3Cg%20transform%3D%22translate%2860%2060%29%20scale%281.2%29%22%3E%3Cpath%20fill%3D%22%23FFF6E3%22%20d%3D%22M0%2060C-4%2038%2022%2026%2040%2036C44%204%20100-6%20118%2028C138%208%20176%2020%20172%2046C200%2042%20214%2070%20190%2076H12C2%2076-2%2070%200%2060Z%22/%3E%3Cpath%20fill%3D%22%239DDCB6%22%20opacity%3D%22.35%22%20d%3D%22M10%2070C50%2060%2090%2074%20130%2064S180%2066%20196%2070L190%2076H12Z%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28520%2020%29%20scale%280.8%29%22%3E%3Cpath%20fill%3D%22%23FFF6E3%22%20d%3D%22M0%2060C-4%2038%2022%2026%2040%2036C44%204%20100-6%20118%2028C138%208%20176%2020%20172%2046C200%2042%20214%2070%20190%2076H12C2%2076-2%2070%200%2060Z%22/%3E%3Cpath%20fill%3D%22%239DDCB6%22%20opacity%3D%22.35%22%20d%3D%22M10%2070C50%2060%2090%2074%20130%2064S180%2066%20196%2070L190%2076H12Z%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28860%20100%29%20scale%281%29%22%3E%3Cpath%20fill%3D%22%23FFF6E3%22%20d%3D%22M0%2060C-4%2038%2022%2026%2040%2036C44%204%20100-6%20118%2028C138%208%20176%2020%20172%2046C200%2042%20214%2070%20190%2076H12C2%2076-2%2070%200%2060Z%22/%3E%3Cpath%20fill%3D%22%239DDCB6%22%20opacity%3D%22.35%22%20d%3D%22M10%2070C50%2060%2090%2074%20130%2064S180%2066%20196%2070L190%2076H12Z%22/%3E%3C/g%3E%3C/svg%3E") left top/50% auto repeat-x;animation:awan 60s linear infinite}
+@keyframes awan{to{transform:translateX(-50%)}}
+.kunang{position:fixed;width:7px;height:7px;border-radius:50%;background:#FFF6E3;box-shadow:0 0 10px 4px #fff6a8aa;pointer-events:none;z-index:1;animation:terbang 7s ease-in-out infinite alternate}
+@keyframes terbang{50%{opacity:.3}to{transform:translate(30px,-60px)}}
+h2,.page>p,#wish{color:#4A3D37;text-shadow:0 0 6px #FFF6E3,0 0 2px #FFF6E3}
+.page>p,#wish{background:#FFF6E3d9;border-radius:20px;padding:4px 14px;text-shadow:none}
+.player{background:#FFF6E3;color:#4A3D37;border:4px solid #66564E;border-radius:28px 18px 30px 16px}
+.player button{background:#9DDCB6;border:3px solid #66564E}
+.cake>h2{padding:0 4px}
+.tier{background-color:#9DDCB6;border:3px solid #66564E}
+.letter article{border:4px solid #66564E;border-radius:22px 10px 26px 12px}
+.letter figure{border-radius:12px 24px 10px 26px}
+.letter figcaption{color:#FFF6E3}
+.polas img{border-color:#FFF6E3;box-shadow:0 0 0 3px #66564E}
+.strip{background:#66564E}
+.slot{background:#9DDCB6;box-shadow:inset 0 -8px #66564E}
+.heart path[fill]{stroke:#66564E;stroke-width:6;stroke-linejoin:round}
+#home{border:3px solid #66564E}
+.mini small{color:#4A3D37;text-shadow:0 0 6px #FFF6E3}
+.front path,.flap path{stroke-linejoin:round}
+
+/* ====== PIXEL ART ====== */
+body,h2,.script,button{font-family:'Pixelify Sans',monospace}
+body::before{image-rendering:pixelated;background:url(img/bg.jpg) center/cover,url(data:image/png;base64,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) bottom center/cover no-repeat}
+body::after{image-rendering:pixelated;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAAwCAYAAABgxaPfAAABDklEQVR42u3cwQ2CQBAFUFTiwR4swP6LsQB78GBisAETiQ44zLxXAVmW4X/ZOAwAAAAAQGU7S8Ac0/02/bzZTmf7jVT2lgAwAAGaGS0BWau0yowECGAAAsRSMfi6oq6+WVViJECAGIt9BHFuDJAAAQxAgCYV+B9VWmUGSg1A8r1osl6jFyAqMMDc1lg5OUgEtRKg+40ECBDEb4C8dX0801/j5XiQ3J23lQABDEAAFRg1iKWqdKW9Mq6xYFlvqoceVGCAns2ncgJU++hYUT1HEiDAR2EfQZwbAyRAAAMQoGgF9gEB2DpDDBJz2kIFBjAAAQxAgAD+DAE2xHlbCRDAAAQAAAAAAAAAAAAAAGjlBa9qSVa5IdqdAAAAAElFTkSuQmCC) left top/50% auto repeat-x;animation:awan 60s steps(480) infinite}
+body{background:linear-gradient(#9DDCB6 0 30%,#b3e5c7 30% 45%,#c9eeda 45% 58%,#e2f4e2 58% 70%,#FFF6E3 70%)}
+.lace{height:24px;background:conic-gradient(#66564E 25%,#FFF6E3 0 50%,#66564E 0 75%,#FFF6E3 0) 0 0/24px 24px}
+.player,.letter article,.letter figure,.tier,.slot,#home,.player button,.player img,.page>p,#wish,#cap,.mini .kertas{border-radius:0!important}
+.player,.letter article,.letter figure,.player button,#home{border:0;box-shadow:0 -4px #4a3d37,0 4px #4a3d37,-4px 0 #4a3d37,4px 0 #4a3d37}
+.page>p,#wish{box-shadow:0 -3px #66564E,0 3px #66564E,-3px 0 #66564E,3px 0 #66564E}
+.polas img{box-shadow:0 -4px #66564E,0 4px #66564E,-4px 0 #66564E,4px 0 #66564E}
+.heart svg{shape-rendering:crispEdges}
+.heart path[fill]{stroke:none}
+.heart{filter:drop-shadow(4px 0 #66564E) drop-shadow(-4px 0 #66564E) drop-shadow(0 4px #66564E) drop-shadow(0 -4px #66564E)}
+.env>.seal{border-radius:0;background:#9DDCB6;color:#66564E;font-size:40px;box-shadow:0 -8px #9DDCB6,0 8px #9DDCB6,-8px 0 #9DDCB6,8px 0 #9DDCB6}
+.disc{shape-rendering:crispEdges}
+.candles i::after{border-radius:0;width:8px;left:0;box-shadow:0 0 0 3px #ff9f4d;animation:api .4s steps(2) infinite alternate}
+.tier{background:linear-gradient(#FFF6E3 0 14px,transparent 14px),repeating-linear-gradient(90deg,#FFF6E3 0 10px,transparent 10px 20px) 0 0/100% 24px no-repeat,#9DDCB6;box-shadow:0 0 0 4px #66564E;border:0}
+.candles i{margin-bottom:4px}
+.kunang{border-radius:0;width:6px;height:6px;animation:terbang 7s steps(24) infinite alternate}
+.on .heart{animation:pop .7s steps(6) both}
+.on .polas img{animation:pop .7s steps(5) both}
+.on .strip{animation:print 3s steps(20) backwards}
+.on>p{animation:naik .8s 1.8s steps(6) both}
+@media(orientation:portrait) and (min-width:600px){.player img{height:8vh} #lagu .row{gap:1.2vh}}
+.mini .depan{clip-path:polygon(0 0,5.0% 0.0%,5.0% 5.5%,10.0% 5.5%,10.0% 11.0%,15.0% 11.0%,15.0% 16.5%,20.0% 16.5%,20.0% 22.0%,25.0% 22.0%,25.0% 27.5%,30.0% 27.5%,30.0% 33.0%,35.0% 33.0%,35.0% 38.5%,40.0% 38.5%,40.0% 44.0%,45.0% 44.0%,45.0% 49.5%,50.0% 49.5%,50.0% 55.0%,55.0% 55.0%,55.0% 49.5%,60.0% 49.5%,60.0% 44.0%,65.0% 44.0%,65.0% 38.5%,70.0% 38.5%,70.0% 33.0%,75.0% 33.0%,75.0% 27.5%,80.0% 27.5%,80.0% 22.0%,85.0% 22.0%,85.0% 16.5%,90.0% 16.5%,90.0% 11.0%,95.0% 11.0%,95.0% 5.5%,100.0% 5.5%,100.0% 0.0%,100% 100%,0 100%)}
+.mini .belakang{clip-path:polygon(0 40%,5.0% 40.0%,5.0% 36.0%,10.0% 36.0%,10.0% 32.0%,15.0% 32.0%,15.0% 28.0%,20.0% 28.0%,20.0% 24.0%,25.0% 24.0%,25.0% 20.0%,30.0% 20.0%,30.0% 16.0%,35.0% 16.0%,35.0% 12.0%,40.0% 12.0%,40.0% 8.0%,45.0% 8.0%,45.0% 4.0%,50.0% 4.0%,50.0% 0.0%,55.0% 0.0%,55.0% 4.0%,60.0% 4.0%,60.0% 8.0%,65.0% 8.0%,65.0% 12.0%,70.0% 12.0%,70.0% 16.0%,75.0% 16.0%,75.0% 20.0%,80.0% 20.0%,80.0% 24.0%,85.0% 24.0%,85.0% 28.0%,90.0% 28.0%,90.0% 32.0%,95.0% 32.0%,95.0% 36.0%,100.0% 36.0%,100.0% 40.0%,100% 100%,0 100%)}
+.letter.on article{display:flex;flex-direction:column;text-align:center;overflow:hidden;padding:14px;gap:6px}
+#ikon{font-size:clamp(28px,8vmin,64px);line-height:1.2;min-height:1.2em}
+#isi{flex:1;min-height:0;overflow:auto;cursor:pointer;line-height:1.5}
+.letter nav{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px}
+.letter nav button{background:#9DDCB6;padding:4px 14px;box-shadow:0 -3px #66564E,0 3px #66564E,-3px 0 #66564E,3px 0 #66564E}
+.jatuh{position:fixed;top:-40px;font-style:normal;font-size:28px;color:#66564E;pointer-events:none;z-index:8;animation:jatuh 3s steps(30) both}
+@keyframes jatuh{to{transform:translateY(110vh)}}
+@media(max-height:500px){#ikon{display:none}.letter h2{font-size:18px}}
+</style>
+</head>
+<body>
+
+<section class="page on" id="start">
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Buka amplop">
+    <div class="card"><h2 id="title"></h2><img data-img="kartu" alt=""></div>
+    <svg class="front" viewBox="0 0 100 100" preserveAspectRatio="none" shape-rendering="crispEdges">
+      <path d="M0 0L2.50 0.00L2.50 2.75L5.00 2.75L5.00 5.50L7.50 5.50L7.50 8.25L10.00 8.25L10.00 11.00L12.50 11.00L12.50 13.75L15.00 13.75L15.00 16.50L17.50 16.50L17.50 19.25L20.00 19.25L20.00 22.00L22.50 22.00L22.50 24.75L25.00 24.75L25.00 27.50L27.50 27.50L27.50 30.25L30.00 30.25L30.00 33.00L32.50 33.00L32.50 35.75L35.00 35.75L35.00 38.50L37.50 38.50L37.50 41.25L40.00 41.25L40.00 44.00L42.50 44.00L42.50 46.75L45.00 46.75L45.00 49.50L47.50 49.50L47.50 52.25L50.00 52.25L50.00 55.00L47.50 55.00L47.50 57.25L45.00 57.25L45.00 59.50L42.50 59.50L42.50 61.75L40.00 61.75L40.00 64.00L37.50 64.00L37.50 66.25L35.00 66.25L35.00 68.50L32.50 68.50L32.50 70.75L30.00 70.75L30.00 73.00L27.50 73.00L27.50 75.25L25.00 75.25L25.00 77.50L22.50 77.50L22.50 79.75L20.00 79.75L20.00 82.00L17.50 82.00L17.50 84.25L15.00 84.25L15.00 86.50L12.50 86.50L12.50 88.75L10.00 88.75L10.00 91.00L7.50 91.00L7.50 93.25L5.00 93.25L5.00 95.50L2.50 95.50L2.50 97.75L0.00 97.75L0.00 100.00Z" fill="#66564E"/>
+      <path d="M100 0L97.50 0.00L97.50 2.75L95.00 2.75L95.00 5.50L92.50 5.50L92.50 8.25L90.00 8.25L90.00 11.00L87.50 11.00L87.50 13.75L85.00 13.75L85.00 16.50L82.50 16.50L82.50 19.25L80.00 19.25L80.00 22.00L77.50 22.00L77.50 24.75L75.00 24.75L75.00 27.50L72.50 27.50L72.50 30.25L70.00 30.25L70.00 33.00L67.50 33.00L67.50 35.75L65.00 35.75L65.00 38.50L62.50 38.50L62.50 41.25L60.00 41.25L60.00 44.00L57.50 44.00L57.50 46.75L55.00 46.75L55.00 49.50L52.50 49.50L52.50 52.25L50.00 52.25L50.00 55.00L52.50 55.00L52.50 57.25L55.00 57.25L55.00 59.50L57.50 59.50L57.50 61.75L60.00 61.75L60.00 64.00L62.50 64.00L62.50 66.25L65.00 66.25L65.00 68.50L67.50 68.50L67.50 70.75L70.00 70.75L70.00 73.00L72.50 73.00L72.50 75.25L75.00 75.25L75.00 77.50L77.50 77.50L77.50 79.75L80.00 79.75L80.00 82.00L82.50 82.00L82.50 84.25L85.00 84.25L85.00 86.50L87.50 86.50L87.50 88.75L90.00 88.75L90.00 91.00L92.50 91.00L92.50 93.25L95.00 93.25L95.00 95.50L97.50 95.50L97.50 97.75L100.00 97.75L100.00 100.00Z" fill="#66564E"/>
+      <path d="M0 100L2.50 100.00L2.50 97.25L5.00 97.25L5.00 94.50L7.50 94.50L7.50 91.75L10.00 91.75L10.00 89.00L12.50 89.00L12.50 86.25L15.00 86.25L15.00 83.50L17.50 83.50L17.50 80.75L20.00 80.75L20.00 78.00L22.50 78.00L22.50 75.25L25.00 75.25L25.00 72.50L27.50 72.50L27.50 69.75L30.00 69.75L30.00 67.00L32.50 67.00L32.50 64.25L35.00 64.25L35.00 61.50L37.50 61.50L37.50 58.75L40.00 58.75L40.00 56.00L42.50 56.00L42.50 53.25L45.00 53.25L45.00 50.50L47.50 50.50L47.50 47.75L50.00 47.75L50.00 45.00L52.50 45.00L52.50 47.75L55.00 47.75L55.00 50.50L57.50 50.50L57.50 53.25L60.00 53.25L60.00 56.00L62.50 56.00L62.50 58.75L65.00 58.75L65.00 61.50L67.50 61.50L67.50 64.25L70.00 64.25L70.00 67.00L72.50 67.00L72.50 69.75L75.00 69.75L75.00 72.50L77.50 72.50L77.50 75.25L80.00 75.25L80.00 78.00L82.50 78.00L82.50 80.75L85.00 80.75L85.00 83.50L87.50 83.50L87.50 86.25L90.00 86.25L90.00 89.00L92.50 89.00L92.50 91.75L95.00 91.75L95.00 94.50L97.50 94.50L97.50 97.25L100.00 97.25L100.00 100.00Z" fill="#74635a" stroke="#4a3d37" stroke-width="4" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <svg class="flap" viewBox="0 0 100 100" preserveAspectRatio="none" shape-rendering="crispEdges">
+      <path d="M0 0L2.50 0.00L2.50 2.85L5.00 2.85L5.00 5.70L7.50 5.70L7.50 8.55L10.00 8.55L10.00 11.40L12.50 11.40L12.50 14.25L15.00 14.25L15.00 17.10L17.50 17.10L17.50 19.95L20.00 19.95L20.00 22.80L22.50 22.80L22.50 25.65L25.00 25.65L25.00 28.50L27.50 28.50L27.50 31.35L30.00 31.35L30.00 34.20L32.50 34.20L32.50 37.05L35.00 37.05L35.00 39.90L37.50 39.90L37.50 42.75L40.00 42.75L40.00 45.60L42.50 45.60L42.50 48.45L45.00 48.45L45.00 51.30L47.50 51.30L47.50 54.15L50.00 54.15L50.00 57.00L52.50 57.00L52.50 54.15L55.00 54.15L55.00 51.30L57.50 51.30L57.50 48.45L60.00 48.45L60.00 45.60L62.50 45.60L62.50 42.75L65.00 42.75L65.00 39.90L67.50 39.90L67.50 37.05L70.00 37.05L70.00 34.20L72.50 34.20L72.50 31.35L75.00 31.35L75.00 28.50L77.50 28.50L77.50 25.65L80.00 25.65L80.00 22.80L82.50 22.80L82.50 19.95L85.00 19.95L85.00 17.10L87.50 17.10L87.50 14.25L90.00 14.25L90.00 11.40L92.50 11.40L92.50 8.55L95.00 8.55L95.00 5.70L97.50 5.70L97.50 2.85L100.00 2.85L100.00 0.00Z" fill="#7e6c62" stroke="#4a3d37" stroke-width="4" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <div class="seal">♥</div>
+  </div>
+</section>
+
+<section class="page" id="menu">
+  <div class="lace"></div>
+  <div class="hearts" id="hearts"></div>
+  <p>click each one baby!</p>
+</section>
+
+<section class="page" id="galeri">
+  <div class="lace"></div>
+  <div class="row">
+    <div class="booth"><div class="slot"></div><div class="clip"><div class="strip" id="strip"></div></div></div>
+    <div><h2>Our Moment in 2026</h2><div class="polas" id="polas"></div></div>
+  </div>
+</section>
+
+<section class="page" id="lagu">
+  <div class="lace"></div>
+  <div class="row">
+    <svg class="disc" viewBox="0 0 200 200">
+      <path d="M64 4h72v6h-72zM52 10h96v6h-96zM46 16h108v6h-108zM34 22h132v6h-132zM28 28h144v6h-144zM22 34h156v6h-156zM22 40h156v6h-156zM16 46h168v6h-168zM10 52h180v6h-180zM10 58h180v6h-180zM4 64h192v6h-192zM4 70h192v6h-192zM4 76h192v6h-192zM4 82h192v6h-192zM4 88h192v6h-192zM4 94h192v6h-192zM4 100h192v6h-192zM4 106h192v6h-192zM4 112h192v6h-192zM4 118h192v6h-192zM4 124h192v6h-192zM4 130h192v6h-192zM10 136h180v6h-180zM10 142h180v6h-180zM16 148h168v6h-168zM22 154h156v6h-156zM22 160h156v6h-156zM28 166h144v6h-144zM34 172h132v6h-132zM46 178h108v6h-108zM52 184h96v6h-96zM64 190h72v6h-72z" fill="#08080a"/><path d="M94 70h12v6h-12zM82 76h36v6h-36zM76 82h48v6h-48zM76 88h48v6h-48zM70 94h60v6h-60zM70 100h60v6h-60zM76 106h48v6h-48zM76 112h48v6h-48zM82 118h36v6h-36zM94 124h12v6h-12z" fill="#9DDCB6"/><path d="M97 94h6v3h-6zM94 97h12v3h-12zM94 100h12v3h-12zM97 103h6v3h-6z" fill="#fff"/>
+      <path id="p" d="M100 28a72 72 0 1 1-.1 0" fill="none"/>
+      <text fill="#fff" font-size="19" font-family="Pixelify Sans"><textPath href="#p" textLength="440">happy new year my love ♡ happy new year my love ♡</textPath></text>
+    </svg>
+    <div class="player">
+      <h2>a song for you</h2>
+      <img data-img="cover" alt="">
+      <p id="song"></p>
+      <p id="playing"></p>
+      <button id="play">▶ Putar</button>
+      <audio id="audio" loop></audio>
+    </div>
+    <div class="cake">
+      <h2>a special cake for you baby!</h2>
+      <button id="cake" aria-label="Tiup lilin">
+        <div class="cake"><div class="candles"><i></i><i></i><i></i><i></i><i></i></div><div class="tier top"></div><div class="tier"></div></div>
+      </button>
+      <p id="wish">ketuk kue untuk tiup lilin</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="surat">
+  <div class="lace"></div>
+  <button class="mini" id="mini" aria-label="Buka surat">
+    <span class="belakang"></span><span class="kertas"><b class="script">happy new year love!</b><br>There's something I wanna say to you, my love ♡</span><span class="depan"></span><small>click here</small>
+  </button>
+  <div class="letter" id="letter">
+    <article><div id="ikon"></div><h2 id="ltitle"></h2><div id="isi"><p id="ltext"></p></div>
+      <nav><button id="mundur">◀</button><span id="nomor"></span><button id="maju">lanjut ▶</button></nav></article>
+    <figure><img data-img="surat" alt=""><figcaption class="script" id="cap"></figcaption></figure>
+  </div>
+</section>
+
+<button id="home" aria-label="Kembali ke menu">⌂</button>
+
+<script>
+for (let i = 0; i < 9; i++){
+  const k = document.createElement('i'); k.className = 'kunang';
+  k.style.cssText = `left:${5 + Math.random()*90}vw;top:${35 + Math.random()*55}vh;animation-delay:-${Math.random()*7}s`;
+  document.body.append(k);
+}
+/* ====== GANTI DI SINI: taruh file di folder "img" di sebelah index.html ====== */
+const CONFIG = {
+  judul: "Happy New Year, My Looveee!",
+  img: {
+    kartu: "img/card.png",
+    hati: ["img/foto.png", "img/musik.png", "img/surat.png"],
+    strip: ["img/strip1.jpeg", "img/strip2.jpeg", "img/strip3.jpeg", "img/strip4.jpeg"],
+    polaroid: ["img/pola1.jpeg", "img/pola2.jpeg", "img/pola3.jpeg", "img/pola4.jpeg"],
+    cover: "img/cover.jpeg",
+    surat: "img/surat.jpeg"
+  },
+  lagu: "img/lagu.mp3",
+  namaLagu: "Can't Help Falling In Love - Elvis Presley",
+  caption: "happy new year, Windi ♡",
+  // tiap baris = satu halaman: [ikon, judul, isi]
+  surat: [
+    ["🎂", "25 Desember 2004", "Pertama-tama, mari kita berikan tepuk tangan paling meriah kepada tanggal 25 Desember 2004. \n\n Sebab, pada hari itulah alam semesta akhirnya memutuskan untuk menghadirkan seorang manusia bernama WINDI. \n\nIya, Windi. Sayangku, cintaku, kasihku, belahan jiwaku, separuh nafasku, pemilik seluruh ruang di hatiku, sekaligus manusia yang keberadaannya membuat standar keindahan di bumi mengalami peningkatan drastis. \n\nSepertinya pada tanggal tersebut, alam semesta sedang tidak main-main dalam menciptakan sesuatu. Buktinya, hasilnya bisa sebagus ini. Kalau ada penghargaan untuk kelahiran paling menguntungkan umat manusia, mungkin tanggal 25 Desember 2004 sudah memenangkan pialanya sejak awal."],
+    ["👩", "Untuk Mama Windi", "Selanjutnya, penghargaan paling istimewa tentu harus diberikan kepada Mama Windi. \n\nTerima kasih, Mama, karena telah berjuang selama sembilan bulan, melewati segala proses dan pengorbanan demi menghadirkan manusia kesayanganku ke dunia ini. \n\nAku mungkin tidak bisa membalas semua perjuangan Mama, tetapi aku ingin Mama tahu bahwa salah satu orang yang paling beruntung di dunia ini adalah aku, karena bisa mengenal anak yang Mama lahirkan. \n\nMama, terima kasih sudah melahirkan Windi. Sepertinya Mama tidak hanya melahirkan seorang anak, tetapi juga seseorang yang kelak akan membuat manusia lain jatuh cinta sedalam ini."],
+    ["🦖", "Untuk para dinosaurus", "Nah, sekarang mari kita mundur jauh ke masa lalu. \n\nKepada seluruh dinosaurus yang pernah hidup jutaan tahun lalu, aku ingin menyampaikan rasa terima kasih yang sebesar-besarnya. \n\nMungkin kalian tidak pernah menyangka bahwa setelah melalui proses alam yang begitu panjang, keberadaan kalian akan berkontribusi pada terciptanya bahan bakar kendaraan. \n\nBahan bakar yang suatu hari nanti mungkin mengantarkan Mama Windi menuju rumah sakit untuk melahirkan manusia kesayanganku. Sungguh perjalanan yang luar biasa. Dari dinosaurus, menjadi fosil, menjadi bahan bakar, hingga akhirnya menjadi bagian dari perjalanan kelahiran Windi. \n\nWahai para dinosaurus, istirahatlah dengan tenang. Pengorbanan kalian tidak sia-sia. Kalian adalah bagian dari sejarah cinta ini. 🦖"],
+    ["💡", "Untuk Pak Edison", "Kepada Thomas Alva Edison, aku juga ingin menyampaikan rasa terima kasih. \n\nTerima kasih telah mengembangkan lampu pijar praktis pada tahun 1879. Berkat penemuan tersebut, manusia bisa melihat dalam gelap, beraktivitas pada malam hari, dan yang paling penting, aku bisa melihat wajah Windi dengan lebih jelas. \n\nNamun, Pak Edison, mohon maaf sebelumnya. Sepertinya penemuan Bapak masih memiliki satu kekurangan besar. Sebab, sebanyak apa pun lampu yang dinyalakan, seterang apa pun bohlam yang diciptakan, semuanya tetap tidak mampu menandingi cahaya yang terpancar dari wajah sayangku.\n\n Kalau boleh jujur, mungkin Windi sendiri sudah cukup untuk menghemat tagihan listrik satu rumah. ❤️"],
+    ["🍎", "Untuk Pak Newton", "Selanjutnya, terima kasih kepada Isaac Newton yang telah merumuskan hukum gravitasi. \n\nBerkat penemuan tersebut, aku masih bisa berdiri dengan normal, tidak melayang-layang di luar angkasa, dan tidak tersesat di antara planet-planet. \n\nNamun, ada satu hal yang mungkin belum sempat dijelaskan oleh Pak Newton dalam teorinya. Mengapa setiap kali melihat Windi, aku selalu merasa memiliki daya tarik yang begitu kuat terhadapnya? Apakah ini gravitasi? Magnetisme? Atau memang ada gaya tarik khusus yang hanya berlaku ketika seseorang sudah jatuh cinta terlalu dalam? \n\nEntahlah. Yang jelas, kalau Windi adalah planet, sepertinya aku sudah resmi menjadi satelit yang tidak berniat meninggalkan orbitnya."],
+    ["🌙", "Untuk seisi langit", "Terima kasih kepada bumi yang terus berotasi, matahari yang tidak pernah lupa terbit, bulan yang setia menemani malam, serta bintang-bintang yang selalu menghiasi langit. \n\nTerima kasih karena telah menjalankan tugas masing-masing dengan baik selama ini. Kalian mungkin tidak mengenalku, tetapi aku yakin kalian pernah menyaksikan betapa berharganya manusia yang satu ini. \n\nDan sekarang, ketika tahun 2026 perlahan mengemasi barang-barangnya untuk meninggalkan kita, ada satu hal yang ingin kusampaikan kepada manusia paling istimewa dalam hidupku. \n\nSelamat tahun baru, Windi, sayangku. Mari kita sambut petualangan berikutnya bersama-sama!"],
+    ["📅", "Selamat jalan, 2026", "Kepada Januari, Februari, Maret, hingga Desember 2026, terima kasih telah menemani perjalanan hidup Windi selama satu tahun penuh. \n\nTerima kasih telah menghadirkan hari-hari yang menyenangkan, tawa yang tidak terhitung jumlahnya, dan berbagai pengalaman yang mungkin akan selalu dikenangnya. \n\nNamun, aku juga tahu bahwa tidak semua hari berjalan semudah itu. Mungkin ada hari ketika Windi merasa lelah, ada air mata yang jatuh diam-diam, ada kecewa yang tidak sempat diceritakan, dan ada perjuangan yang bahkan tidak diketahui oleh orang lain. \n\nUntuk semua hal itu, aku ingin bilang: terima kasih sudah bertahan, sayang. Kamu sudah melakukan yang terbaik, bahkan pada hari-hari ketika kamu merasa belum melakukan apa-apa. \n\nAku bangga kepadamu, lebih dari yang bisa dijelaskan oleh rangkaian kata-kata ini. 2026 boleh selesai, tetapi kamu jangan pernah merasa harus berhenti bertumbuh. Aku masih ingin melihat banyak hal hebat dari dirimu."],
+    ["🌱", "Halo, 2027", "Selamat datang, 2027! Kepada tahun yang baru, aku punya beberapa permintaan khusus. \n\nTolong dengarkan baik-baik, ya. Tolong berikan Windi kebahagiaan sebanyak-banyaknya, kesehatan yang selalu terjaga, rezeki yang tidak terhingga, keberuntungan yang datang bertubi-tubi, dan kesempatan untuk mewujudkan semua impiannya. \n\nSemoga kebahagiaannya seluas Samudra Pasifik, rezekinya sederas air terjun Niagara, keberuntungannya sebanyak butiran pasir di bumi, dan umurnya sepanjang sejarah alam semesta. \n\nKalau bisa, kurangi sedikit cobaan hidupnya. Jangan terlalu sering menguji kesabarannya. Dia sudah cukup cantik untuk mendapatkan perlakuan istimewa dari semesta. Dan satu lagi, 2027. \n\nKalau ada kesempatan untuk mengirimkan kejutan-kejutan baik, tolong prioritaskan alamat rumah Windi. Jangan sampai salah kirim!"],
+    ["⏰", "525.600 menit", "Tahukah kamu, sayang? Dalam satu tahun terdapat 365 hari, 8.760 jam, 525.600 menit, dan 31.536.000 detik. \n\nAngka yang cukup besar, bukan? Nah, dari seluruh waktu itu, aku berharap setiap harinya selalu punya sesuatu yang baik untuk diberikan kepadamu.\n\n Semoga 365 harimu dipenuhi kebahagiaan. Semoga 8.760 jam-mu dipenuhi kesempatan. Semoga 525.600 menit-mu dipenuhi alasan untuk tersenyum. Dan jika suatu hari ada menit yang terasa berat, \n\nsemoga kamu selalu menemukan seseorang yang bisa membuatmu merasa lebih baik. Kalau boleh mengajukan diri, aku ingin menjadi salah satunya. Hehehe."],
+    ["🌠", "Satu permintaanku", "Jika suatu hari seluruh alam semesta mengadakan rapat besar dan memberikan kesempatan kepadaku untuk mengajukan satu permintaan, aku tidak akan meminta kekayaan tanpa batas, kekuatan super, ataupun kemampuan untuk menghilang saat ditagih tugas. \n\nAku hanya ingin meminta satu hal. Tolong jaga Windi. Berikan dia kehidupan yang baik, pertemukan dia dengan orang-orang yang tulus, jauhkan dia dari hal-hal buruk, dan jangan biarkan dia merasa sendirian ketika menghadapi dunia yang begitu luas.\n\nSemoga setiap langkahnya dipermudah, setiap usahanya membuahkan hasil, dan setiap doa yang diam-diam ia panjatkan menemukan jalannya untuk menjadi kenyataan. Aku tidak bisa mengendalikan seluruh isi dunia, tetapi aku selalu berharap dunia bisa sedikit lebih baik kepada manusia kesayanganku."],
+    ["♾️", "Tanpa kedaluwarsa", "selamat tahun baru, sayangku! Terima kasih telah lahir, terima kasih telah tumbuh, terima kasih telah bertahan sampai hari ini, dan terima kasih karena sudah menjadi bagian dari kehidupan ini. \n\nAku harap kamu tidak pernah lupa betapa berharganya dirimu. Bahkan ketika kamu sedang tidak berada dalam kondisi terbaik, bahkan ketika kamu merasa kurang percaya diri, bahkan ketika kamu merasa dunia sedang tidak berpihak kepadamu. \n\nKamu tetap menjadi Windi yang sama berharganya di mataku. Dan ingatlah satu hal: tahun boleh berganti, kalender boleh berganti, matahari boleh kehilangan cahayanya, bintang boleh berhenti bersinar, dinosaurus boleh punah untuk kedua kalinya, bahkan seluruh galaksi boleh mengalami kehancuran. \n\nTetapi rasa sayangku kepadamu tidak akan pernah mengalami masa kedaluwarsa. Tidak ada tanggal produksi, tidak ada tanggal expired, tidak ada garansi pengembalian, dan tidak menerima pembatalan pesanan. \n\nSekali sayang, ya sudah. Terlanjur jatuh terlalu dalam. HAHAHA."],
+    ["🎆", "Happy New Year!", "Selamat menyambut 2027, manusia paling istimewa dalam hidupku. \n\nSemoga tahun ini menjadi salah satu bab paling indah dalam perjalanan hidupmu. Semoga ada lebih banyak tawa, lebih sedikit air mata, lebih banyak pencapaian, dan lebih banyak alasan untuk bersyukur. Dan semoga, di antara sekian banyak hal baik yang akan datang tahun ini, aku masih diberikan kesempatan untuk menjadi salah satu bagian kecil dari kebahagiaanmu. \n\nDengan penuh cinta, dari seseorang yang bahkan hukum gravitasi, rumus fisika, dan seluruh teori ilmiah yang pernah ditemukan manusia pun tidak mampu menjelaskan seberapa kuat dirinya tertarik kepadamu.\n\nI love you, Windi. Today, tomorrow, and every universe after this. ❤️"]
+  ]
+};
+
+const $ = id => document.getElementById(id);
+const nama = src => src.split('/').pop();
+// kalau gambar belum ada, tampilkan kotak berisi nama file
+const kosong = t => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="#7fc4a0"/><text x="150" y="158" text-anchor="middle" font-size="26" fill="#fff">${t}</text></svg>`);
+function pasang(el, src){ el.onerror = () => { el.onerror = null; el.src = kosong(nama(src)); }; el.src = src; }
+
+document.querySelectorAll('[data-img]').forEach(e => pasang(e, CONFIG.img[e.dataset.img]));
+for (const [id, list] of [['strip', CONFIG.img.strip], ['polas', CONFIG.img.polaroid]])
+  list.forEach(src => { const i = new Image(); i.alt = ''; pasang(i, src); $(id).append(i); });
+
+const HATI = "M30 30h50v10h-50zM120 30h50v10h-50zM20 40h70v10h-70zM110 40h70v10h-70zM10 50h180v10h-180zM10 60h180v10h-180zM10 70h180v10h-180zM10 80h180v10h-180zM20 90h160v10h-160zM30 100h140v10h-140zM40 110h120v10h-120zM50 120h100v10h-100zM60 130h80v10h-80zM70 140h60v10h-60zM80 150h40v10h-40zM90 160h20v10h-20z";
+['galeri','lagu','surat'].forEach((page, n) => {
+  const b = document.createElement('button');
+  b.className = 'heart'; b.setAttribute('aria-label', page);
+  const src = CONFIG.img.hati[n];
+  b.innerHTML = `<svg viewBox="0 0 200 200"><clipPath id="h${n}"><path d="${HATI}"/></clipPath><path d="${HATI}" fill="#FFF6E3"/><image href="${src}" width="200" height="200" preserveAspectRatio="xMidYMid slice" clip-path="url(#h${n})"/><text x="100" y="105" text-anchor="middle" font-size="30" fill="#66564E">${page}</text></svg>`;
+  const img = b.querySelector('image');
+  img.addEventListener('load', () => b.querySelector('text').remove());
+  // kalau .png tidak ada, coba format lain dengan nama yang sama
+  const lain = ['jpg','jpeg','webp','JPG','PNG'].map(x => src.replace(/\.\w+$/, '.' + x));
+  img.addEventListener('error', () => lain.length ? img.setAttribute('href', lain.shift()) : img.remove());
+  b.onclick = () => buka(page);
+  $('hearts').append(b);
+});
+
+let pindah = false;
+function buka(id){
+  if (pindah) return; pindah = true;
+  const lama = document.querySelector('.page.on');
+  lama.classList.add('out'); $('home').style.display = 'none';
+  setTimeout(() => {
+    lama.classList.remove('on','out'); $(id).classList.add('on'); pindah = false;
+    if (id !== 'menu') { $('home').style.display = 'block'; $('home').className = 'tampil'; }
+    if (id === 'surat') { clearInterval($('ltext').t); $('mini').style.display = ''; $('letter').classList.remove('on'); $('cap').className = 'script'; }
+    scrollTo(0, 0);
+  }, 400);
+}
+$('home').onclick = () => buka('menu');
+
+function ketik(el, teks, jeda, selesai){
+  clearInterval(el.t); let i = 0; const huruf = [...teks];
+  el.textContent = '';
+  el.t = setInterval(() => {
+    el.textContent += huruf[i++];
+    el.parentElement.scrollTop = el.parentElement.scrollHeight;
+    if (i >= huruf.length) { clearInterval(el.t); if (selesai) selesai(); }
+  }, jeda);
+}
+
+let dibuka = false;
+function bukaAmplop(){
+  if (dibuka) return; dibuka = true;
+  const e = $('env').classList;
+  e.add('s1');
+  setTimeout(() => e.add('s2'), 2200);
+  setTimeout(() => ketik($('title'), CONFIG.judul, 110), 2700);
+  setTimeout(() => e.add('s3'), 6800);
+  setTimeout(() => buka('menu'), 7400);
+}
+$('env').onclick = bukaAmplop;
+$('env').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') bukaAmplop(); };
+
+const audio = $('audio');
+audio.src = CONFIG.lagu;
+$('song').textContent = CONFIG.namaLagu;
+$('play').onclick = () => audio.paused ? audio.play().catch(() => $('song').textContent = 'File lagu belum ada: ' + CONFIG.lagu) : audio.pause();
+audio.onplay = () => { $('lagu').classList.add('playing'); $('playing').textContent = 'playing…'; $('play').textContent = '❚❚ Jeda'; };
+audio.onpause = () => { $('lagu').classList.remove('playing'); $('playing').textContent = ''; $('play').textContent = '▶ Putar'; };
+
+$('cake').onclick = () => { $('cake').classList.add('blown'); $('wish').textContent = 'yeay! make a wish ✨'; };
+
+$('cap').textContent = CONFIG.caption;
+let hal = 0, mengetik = false;
+function tampil(n){
+  hal = n;
+  const [ikon, judul, teks] = CONFIG.surat[n], akhir = n === CONFIG.surat.length - 1;
+  $('ikon').textContent = ikon; $('ltitle').textContent = judul;
+  $('ikon').animate([{transform:'translateY(-16px) scale(.4)', opacity:0}, {transform:'none', opacity:1}], {duration:400, easing:'steps(5)'});
+  $('nomor').textContent = `${n + 1} / ${CONFIG.surat.length}`;
+  $('mundur').style.visibility = n ? 'visible' : 'hidden';
+  $('maju').textContent = akhir ? 'ulangi ↺' : 'lanjut ▶';
+  mengetik = true;
+  ketik($('ltext'), teks, 22, () => selesai());
+}
+function selesai(){
+  mengetik = false;
+  if (hal === CONFIG.surat.length - 1){ $('cap').classList.add('tampil'); hujanHati(); }
+}
+function hujanHati(){
+  for (let i = 0; i < 30; i++){
+    const h = document.createElement('i'); h.className = 'jatuh'; h.textContent = '♥';
+    h.style.cssText = `left:${Math.random()*96}vw;animation-delay:${Math.random()*2}s`;
+    h.onanimationend = () => h.remove();
+    document.body.append(h);
+  }
+}
+// ketuk kertas = tampilkan seluruh teks halaman itu
+$('isi').onclick = () => { if (!mengetik) return; clearInterval($('ltext').t); $('ltext').textContent = CONFIG.surat[hal][2]; selesai(); };
+$('maju').onclick = () => tampil((hal + 1) % CONFIG.surat.length);
+$('mundur').onclick = () => tampil(hal - 1);
+$('mini').onclick = () => {
+  $('mini').style.display = 'none';
+  $('letter').classList.add('on');
+  clearInterval($('ltext').t); $('ltext').textContent = ''; $('ikon').textContent = ''; $('ltitle').textContent = '';
+  setTimeout(() => tampil(0), 900);
+};
+</script>
+</body>
+</html>
